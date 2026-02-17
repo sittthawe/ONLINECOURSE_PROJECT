@@ -1,0 +1,8 @@
+<h2>Courses</h2>
+
+{% for course in courses %}<ul><li>
+        <a href="{% url 'course_detail' course.id %}">
+            {{ course.name }}
+        </a>
+</li></ul>
+{% endfor %}

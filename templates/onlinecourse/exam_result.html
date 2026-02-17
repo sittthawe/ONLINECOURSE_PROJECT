@@ -1,0 +1,11 @@
+<h2>Exam Result</h2>
+
+<p>Total Score: {{ score }} / {{ total }}</p>
+
+{% if passed %}
+    <h3 class="passed">You Passed 🎉</h3>
+{% else %}
+    <h3 class="failed">You Failed ❌</h3>
+{% endif %}
+
+<a href="{% url 'course_list' %}">Back to Courses</a>
