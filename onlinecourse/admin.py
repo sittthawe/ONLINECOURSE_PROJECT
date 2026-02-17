@@ -2,31 +2,22 @@ from django.contrib import admin
 from .models import Course, Lesson, Question, Choice, Submission
 
 
-class LessonInline(admin.StackedInline):
-    model = Lesson
-    extra = 1
-
-
-class QuestionInline(admin.StackedInline):
-    model = Question
-    extra = 1
-
-
-class ChoiceInline(admin.StackedInline):
+class ChoiceInline(admin.TabularInline):
     model = Choice
     extra = 1
 
 
-class CourseAdmin(admin.ModelAdmin):
-    inlines = [LessonInline, QuestionInline]
-
-
 class QuestionAdmin(admin.ModelAdmin):
+    list_display = ('id',)
     inlines = [ChoiceInline]
 
 
-admin.site.register(Course, CourseAdmin)
-admin.site.register(Lesson)
+class LessonAdmin(admin.ModelAdmin):
+    list_display = ('id',)
+
+
+admin.site.register(Course)
+admin.site.register(Lesson, LessonAdmin)
 admin.site.register(Question, QuestionAdmin)
 admin.site.register(Choice)
 admin.site.register(Submission)

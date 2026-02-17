@@ -30,7 +30,8 @@ def submit(request, course_id):
                         course_id=course.id,
                         submission_id=submission.id)
 
-    questions = Question.objects.filter(course=course)
+    questions = Question.objects.filter(lesson__course=course)
+
 
     return render(request, 'onlinecourse/exam.html', {
         'course': course,
@@ -48,7 +49,7 @@ def show_exam_result(request, course_id, submission_id):
     correct_count = 0
     total = 0
 
-    for question in Question.objects.filter(course=course):
+    for question in Question.objects.filter(lesson__course=course):
         total += 1
         correct_choices = question.choice_set.filter(is_correct=True)
         selected_for_question = selected_choices.filter(question=question)

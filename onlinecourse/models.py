@@ -27,6 +27,8 @@ class Question(models.Model):
 
     def __str__(self):
         return self.question_text
+class Question(models.Model):
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE)
 
 
 class Choice(models.Model):
@@ -46,3 +48,19 @@ class Submission(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.course.name}"
+from django.db import models
+
+class Instructor(models.Model):
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+
+    def __str__(self):
+        return self.name
+
+
+class Learner(models.Model):
+    name = models.CharField(max_length=100)
+    email = models.EmailField()
+
+    def __str__(self):
+        return self.name
