@@ -1,8 +1,27 @@
-<h2>Courses</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses</title>
+</head>
+<body>
 
-{% for course in courses %}<ul><li>
-        <a href="{% url 'course_detail' course.id %}">
-            {{ course.name }}
-        </a>
-</li></ul>
-{% endfor %}
+<h1>Courses</h1>
+
+{% if course_list %}
+    <ul>
+        {% for course in course_list %}
+            <li>
+                <a href="{% url 'onlinecourse:course_detail' course.id %}">
+                    {{ course.name }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No courses available.</p>
+{% endif %}
+
+</body>
+</html>

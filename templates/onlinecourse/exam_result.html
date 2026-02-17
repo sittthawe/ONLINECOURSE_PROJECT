@@ -8,21 +8,23 @@
 </head>
 <body class="container mt-4">
 
-<h2>Exam Results</h2>
+<h2>Exam Result for {{ course.name }}</h2>
 
 {% if passed %}
     <div class="alert alert-success">
-        <h3>🎉 Congratulations!</h3>
+        <h3>Congratulations!</h3>
     </div>
 {% else %}
     <div class="alert alert-danger">
-        <h3>❌ You did not pass.</h3>
+        <h3>Sorry, you did not pass.</h3>
     </div>
 {% endif %}
 
 <p><strong>Your Score:</strong> {{ submission.score }} / {{ total_grade }}</p>
 
-<a href="/" class="btn btn-secondary">Back to Courses</a>
+<a href="{% url 'onlinecourse:course_list' %}" class="btn btn-primary">
+    Back to Courses
+</a>
 
 </body>
 </html>

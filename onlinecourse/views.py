@@ -5,50 +5,60 @@ from .models import Course, Question, Choice, Submission
 
 def course_list(request):
     courses = Course.objects.all()
-    return render(request, 'onlinecourse/course_list.html', {'course_list': courses})
+    return render(request, 'onlinecourse/course_list.html', {
+        'course_list': courses
+    })
 
 
 def course_detail(request, course_id):
     course = get_object_or_404(Course, pk=course_id)
     questions = Question.objects.filter(course=course)
-    return render(request, 'onlinecourse/course_details_bootstrap.html', {
-        'course': course,
-        'questions': questions
-    })
+
+    return render(request,
+                  'onlinecourse/course_details_bootstrap.html',
+                  {
+                      'course': course,
+                      'questions': questions
+                  })
 
 
 @login_required
 def submit(request, course_id):
-    course = get_object_or_404(Course, pk=course_id)
-    questions = Question.objects.filter(course=course)
+    if request.method == 'POST':
 
-    submission = Submission.objects.create(
-        user=request.user,
-        course=course
-    )
+        course = get_object_or_404(Course, pk=course_id)
+        questions = Question.objects.filter(course=course)
 
-    selected_choices = request.POST.getlist('choice')
-
-    total_score = 0
-
-    for question in questions:
-        correct_choices = question.choice_set.filter(is_correct=True)
-        selected_for_question = Choice.objects.filter(
-            id__in=selected_choices,
-            question=question
+        submission = Submission.objects.create(
+            user=request.user,
+            course=course
         )
 
-        if set(correct_choices) == set(selected_for_question):
-            total_score += question.grade
+        selected_choices = request.POST.getlist('choice')
 
-        submission.choices.add(*selected_for_question)
+        total_score = 0
 
-    submission.score = total_score
-    submission.save()
+        for question in questions:
 
-    return redirect('onlinecourse:show_exam_result',
-                    course_id=course.id,
-                    submission_id=submission.id)
+            correct_choices = question.choice_set.filter(is_correct=True)
+            selected_for_question = Choice.objects.filter(
+                id__in=selected_choices,
+                question=question
+            )
+
+            if set(correct_choices) == set(selected_for_question):
+                total_score += question.grade
+
+            submission.choices.add(*selected_for_question)
+
+        submission.score = total_score
+        submission.save()
+
+        return redirect('onlinecourse:show_exam_result',
+                        course_id=course.id,
+                        submission_id=submission.id)
+
+    return redirect('onlinecourse:course_list')
 
 
 @login_required
@@ -56,13 +66,16 @@ def show_exam_result(request, course_id, submission_id):
     course = get_object_or_404(Course, pk=course_id)
     submission = get_object_or_404(Submission, pk=submission_id)
 
-    total_grade = sum(question.grade for question in Question.objects.filter(course=course))
+    questions = Question.objects.filter(course=course)
+    total_grade = sum(question.grade for question in questions)
 
     passed = submission.score >= total_grade * 0.6
 
-    return render(request, 'onlinecourse/exam_result.html', {
-        'course': course,
-        'submission': submission,
-        'passed': passed,
-        'total_grade': total_grade
-    })
+    return render(request,
+                  'onlinecourse/exam_result.html',
+                  {
+                      'course': course,
+                      'submission': submission,
+                      'passed': passed,
+                      'total_grade': total_grade
+                  })
