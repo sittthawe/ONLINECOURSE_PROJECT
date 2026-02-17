@@ -1,0 +1,20 @@
+<h2>{{ course.name }} - Exam</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    {% for question in questions %}
+        <p><strong>{{ question.question_text }}</strong></p>
+
+        {% for choice in question.choice_set.all %}
+            <input type="radio"
+                   name="choice{{ question.id }}"
+                   value="{{ choice.id }}">
+            {{ choice.choice_text }} <br>
+        {% endfor %}
+
+        <hr>
+    {% endfor %}
+
+    <button type="submit">Submit</button>
+</form>

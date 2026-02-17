@@ -1,0 +1,12 @@
+<h2>Exam Result</h2>
+
+<p>Score: {{ score }}%</p>
+<p>Correct Answers: {{ correct_count }} / {{ total }}</p>
+
+{% if score >= 50 %}
+    <h3 style="color:green;">Congratulations! You passed 🎉</h3>
+{% else %}
+    <h3 style="color:red;">Try again 😢</h3>
+{% endif %}
+
+<a href="/">Back to Home</a>
